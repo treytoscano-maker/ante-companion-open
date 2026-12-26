@@ -1,12 +1,19 @@
-Ante Companion
+Ante Design Companion
 Copyright 2026 Trey Toscano (Ante Design)
 
-The code in this repository is licensed under the Apache License, Version 2.0.
-See LICENSE.
+The Companion code and tools in this repository are licensed under the
+Apache License, Version 2.0. See LICENSE. The separate paid Studio product
+is not part of this distribution.
 
-BRAND ARTWORK, NOT COVERED BY THE APACHE LICENSE
-The Ante names and these files are reserved. You may keep them in unmodified
-copies of this repository. Replace them before you distribute a modified app.
+NAMES AND ARTWORK
+The Apache License does not grant permission to use Ante Design trademarks
+as your own branding. Section 6 of LICENSE allows customary references to
+the origin of the work and reproduction of this notice.
+
+The following logo and samurai artwork files are not licensed under
+Apache 2.0. They may remain in unmodified copies of this repository.
+Use your own branding in modified apps you distribute unless you have
+separate permission. Retain the required attribution notices.
   app/assets/ante-mark.svg
   adapters/chatgpt/ante.svg
   native/Ante.png

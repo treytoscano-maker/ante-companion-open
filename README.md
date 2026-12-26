@@ -1,8 +1,8 @@
-# Ante Companion
+# Ante Design Companion
 
 **Make one precise change to an AI-made design without losing the rest of the image.**
 
-Ante Companion is a small Mac editor from Ante Design. Click a detail in a screenshot, move it or change its text, and check the result. When you press Done you get two files: the **edited PNG** and **instructions.txt**. You choose where to paste them. Companion never sends a chat for you.
+Companion is a small Mac editor from Ante Design. Click a detail in a screenshot, move it or change its text, and check the result. When you press Done you get two files: the **edited PNG** and **instructions.txt**. You choose where to paste them. Companion never sends a chat for you.
 
 Editing is manual and works offline. No account or API key is needed.
 
@@ -50,6 +50,8 @@ If you have more than one certificate, set `KODO_SIGNING_IDENTITY` to the 40-cha
 
 ## What is in here
 
+This repository contains the Companion editor and its tools. Studio is a separate paid product from Ante Design. Its source code is not included here.
+
 | Folder | Contents |
 |---|---|
 | `app/` | The editor: selection, text, repair and export |
@@ -64,4 +66,8 @@ See [Testing](docs/TESTING.md), [Contributing](CONTRIBUTING.md) and [Security](S
 
 ## License
 
-The code is under the [Apache License 2.0](LICENSE). The Ante name, logo and samurai artwork are not. The fonts have their own licenses. See [NOTICE](NOTICE).
+The Companion code and tools in this repository are licensed under [Apache 2.0](LICENSE). You can use, modify and distribute the code, including commercially, subject to the license terms.
+
+The code license does not cover the Ante Design logo or samurai artwork. If you distribute a modified app, use your own branding unless you have separate permission. Keep the required attribution notices.
+
+The bundled fonts use the SIL Open Font License 1.1. See [NOTICE](NOTICE) for the artwork files and each font’s license.
