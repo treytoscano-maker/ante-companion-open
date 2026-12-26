@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kodo-quick-edit",
+  "version": "0.2.2",
+  "description": "Local visual-editing trial using two fictional samples and a manual image picker.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ante Companion · Quick Edit Test",
+        "shortDescription": "Move, mark and review a page.",
+        "longDescription": "Open a fictional tour page or poster in a conversation panel. Move regions, annotate the image and prepare a draft. The pilot has no source access or send action.",
+        "developerName": "Ante Design",
+        "category": "Productivity",
+        "defaultPrompt": ["Open Ante Companion Quick Edit on the tour sample.", "Show a visual change on the sample poster."],
+        "capabilities": ["Interactive"],
+        "composerIcon": "./assets/ante.svg",
+        "logo": "./assets/ante.svg"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.appInputs{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:center}
+.appInputs:empty{display:none}
+.intakeActions button{transition:transform .13s}
+.intakeActions button:focus-visible{outline-offset:2px}
+.intakeActions .appInputs{display:contents}
+#sourceView .appInputs{justify-content:flex-start}
+#sharedFrame{background:var(--canvas);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+#sharedFrame:empty{display:none}
+#sharedFrame canvas{display:block;max-width:100%;max-height:50dvh;object-fit:contain}
+#sheet:has(#sharedFrame){width:min(680px,94vw)}
+#sharedHint{color:var(--muted);line-height:1.5;font-size:14px}
+.sharedActions{display:flex;justify-content:flex-start;flex-direction:row-reverse;gap:8px}
+.sharedActions button,.appInputs button,.externalActions button{min-height:42px}
+#reviewGrid .externalActions button{font-size:14px}
+#reviewGrid .externalActions{margin:0}
+#reviewGrid #attachmentFiles button{color:var(--muted);font-size:12px}
+#reviewGrid .reviewImage img{-webkit-user-drag:none}
+@media(max-width:560px){
+  .intakeDrop{padding-inline:14px}
+  .intakeActions button,.appInputs button{min-height:44px}
+  .intakeActions button{flex:1 1 100%;justify-content:center}
+  #reviewGrid .externalActions button{font-size:13px;white-space:normal}
+}

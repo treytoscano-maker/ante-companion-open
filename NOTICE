@@ -1,0 +1,19 @@
+Ante Companion
+Copyright 2026 Trey Toscano (Ante Design)
+
+The code in this repository is licensed under the Apache License, Version 2.0.
+See LICENSE.
+
+BRAND ARTWORK, NOT COVERED BY THE APACHE LICENSE
+The Ante names and these files are reserved. You may keep them in unmodified
+copies of this repository. Replace them before you distribute a modified app.
+  app/assets/ante-mark.svg
+  adapters/chatgpt/ante.svg
+  native/Ante.png
+  native/Emblem.png
+
+FONTS, SIL OPEN FONT LICENSE 1.1
+  Hanken Grotesk     app/assets/Hanken-Grotesk-OFL.txt
+  Spline Sans Mono   app/assets/Spline-Sans-Mono-OFL.txt
+  Fraunces           app/assets/Fraunces-OFL.txt
+  Instrument Sans    app/assets/Instrument-Sans-OFL.txt

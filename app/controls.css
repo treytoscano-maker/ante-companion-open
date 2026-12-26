@@ -1,0 +1,48 @@
+#tools [data-do=tool-select] path{fill:currentColor}
+#tools button{min-width:36px;min-height:36px}
+#tools button[aria-pressed=true]{color:var(--bg);background:var(--text)}
+#tools .toolKey{font:600 11px 'Spline Mono';opacity:.78}
+#tools{padding:4px;gap:3px}
+#pickbar:not([hidden]){max-width:calc(100% - 18px);gap:5px;padding:4px 7px;border-radius:12px}
+#pickbar .pickTitle{font-weight:570}
+#pickbar .scaleControls b{display:none}
+#pickbar .scaleControls{background:none;border:0;border-left:1px solid var(--line);padding-left:4px;border-radius:0}
+#pickbar .pickActions{gap:2px}
+#pickbar .pickActions button{min-height:32px}
+#pickbar [data-do=pick-lift]{background:none;border:none;color:var(--muted)}
+#pickbar [data-do=pick-lift]:hover{color:var(--text);background:var(--button)}
+#pickbar .pickActions [data-do=pick-reject]{order:2}
+@container(max-width:740px){#tools .toolKey{display:none}#tools button{min-width:32px;min-height:34px;padding:6px}#tools{gap:0}}
+@container(max-width:580px){#pickbar .pickTitle{display:none}#pickbar button{padding-inline:6px}#pickbar .scaleControls{border:0;padding:0}}
+@container(max-width:400px){#tools button{min-width:30px;padding:5px}#tools{justify-content:start}#tools i{display:none}#pickbar .scaleControls button{display:none}}
+/* Keep contextual controls in the same strip as the normal canvas actions. */
+#stage:has(#pickbar:not([hidden])) #ribbon{visibility:hidden}
+#stage #pickbar:not([hidden]){
+  position:absolute;top:0;bottom:auto;left:0;right:0;transform:none;
+  min-height:45px;max-width:none;width:100%;justify-content:flex-start;
+  background:var(--panel);border:0;border-bottom:1px solid var(--line);
+  border-radius:0;box-shadow:none;backdrop-filter:none;gap:5px;padding:3px 9px
+}
+#pickbar .pickActions{margin-left:auto;width:auto;justify-content:flex-end}
+#pickbar .scaleControls{box-shadow:none}
+#pickbar .pickTitle{flex:0 1 auto}
+#pickbar .pickTitle:only-child{min-width:0}
+#stage #pickbar .pickActions button{font-size:13px}
+@container(max-width:840px){
+ #stage #pickbar .pickTitle{display:none}
+ #stage #pickbar .pickActions{width:auto;gap:1px;flex:1}
+ #stage #pickbar .scaleControls{border-left:0;padding:0}
+}
+@container(max-width:580px){
+ #stage #pickbar:not([hidden]){padding:3px 6px;gap:1px}
+ #stage #pickbar .scaleControls button,#stage #pickbar button svg:not([data-do=pick-reject] svg){display:none}
+ #stage #pickbar .scaleControls input{min-width:32px;width:33px}
+ #stage #pickbar .pickActions button{padding:4px 5px;font-size:12px}
+ #stage #pickbar .pickActions button[data-do=pick-reject] svg{display:block}
+ #stage #pickbar .scaleControls label{padding:0}
+ #stage #pickbar .pickActions{flex:1;justify-content:space-evenly}
+}
+@container(max-width:360px){
+ #stage #pickbar .scaleControls{display:none}
+ #tools button{min-width:27px}
+}

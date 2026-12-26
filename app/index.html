@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Ante Companion · After Hours</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="intake" aria-labelledby="intakeTitle" hidden></section>
+<header id="bar"></header>
+<section id="refine" aria-label="Adjust selection" hidden></section>
+<main id="workspace">
+  <nav id="leftRail" class="rail" aria-label="Navigator shortcuts" hidden></nav>
+  <aside id="tree" aria-label="Artboards and layers"></aside>
+  <div class="sizer" id="leftResize" role="separator" aria-label="Resize navigator" aria-orientation="vertical" tabindex="0" hidden></div>
+  <section id="stage" aria-label="Canvas">
+    <canvas id="art" aria-label="Design canvas" tabindex="0" aria-keyshortcuts="Control+Enter Meta+Enter"></canvas>
+    <span id="pickKeys" class="assist">V selects and moves. A selects nested parts. Shift-click to toggle. Drag empty space for a marquee. Command-click cycles layers. Shift-M draws a pixel region. T edits type. Brackets browse suggestions. Escape cancels.</span>
+    <span id="pickAnnouncement" class="assist" role="status" aria-atomic="true"></span>
+    <button id="edge" title="Drag to preview another width" aria-label="Drag to preview another width" type="button"></button>
+    <canvas id="map" width="276" height="172" aria-label="Canvas overview" hidden></canvas>
+    <div class="float" id="typebar" role="group" aria-label="Direct type editing" hidden>
+      <div class="rangeRow">
+        <div class="typeScopes" role="group" aria-label="Select text">
+          <button type="button" data-scope="letter" title="Select one letter">Letter</button>
+          <button type="button" data-scope="word" title="Select a word">Word</button>
+          <button type="button" data-scope="line" title="Select this line">Line</button>
+          <button type="button" data-scope="all" title="Select all text in this layer">All</button>
+        </div>
+        <span id="typeStatus" role="status"></span>
+      </div>
+      <textarea aria-label="Edit text on canvas" id="inlineType" rows="1" maxlength="16000" aria-describedby="typeStatus" spellcheck="false"></textarea>
+      <div class="styleActions"><button type="button" id="pickTextStyle">Pick style</button><button type="button" id="useTextStyle" disabled>Apply style</button><small id="pickedStyle" role="status"></small></div>
+      <div id="typeLayout" hidden>
+        <div class="typeScopes" role="group" aria-label="Text layout">
+          <button type="button" data-flow="preserve" title="Keep the type size and baseline where space is clear">Preserve</button>
+          <button type="button" data-flow="fit" title="Fit proportionally inside the starting frame">Fit</button>
+          <button type="button" data-flow="reflow" title="Move following words together on this line when there is room">Reflow</button>
+        </div>
+        <label>Spacing <input type="number" id="typeTracking" aria-label="Letter spacing in pixels" min="-2" max="20" step="any"></label>
+        <output id="typeMeasure" aria-live="polite"></output>
+      </div>
+      <div id="widthChoice" hidden>
+        <output id="widthNote" role="status" aria-atomic="true"></output>
+        <button type="button" id="growWidth"></button>
+        <button type="button" id="approveFit"></button>
+      </div>
+      <div id="baselineChoice" hidden>
+        <output id="baselineNote" role="status" aria-atomic="true"></output>
+        <button type="button" data-baseline="align">Align</button>
+        <button type="button" data-baseline="keep">Keep</button>
+        <button type="button" data-baseline="undo" hidden>Undo</button>
+      </div>
+      <div id="wordSpace" hidden>
+        <output id="wordSpaceNote" role="status" aria-atomic="true"></output>
+        <button type="button" id="useWordSpace" title="Use the word space measured in this font"></button>
+      </div>
+      <div class="paletteRow">
+        <select id="typeFont" aria-label="Selection font"></select>
+        <button type="button" id="browseType" title="Browse fonts" aria-label="Browse fonts">Aa</button>
+        <select id="typeWeight" aria-label="Selection weight"></select>
+        <input id="typeSize" aria-label="Selection size in pixels" title="Size in pixels" type="number" inputmode="decimal" min="0.1" max="4000" step="any">
+        <input id="typeColor" aria-label="Selection color" type="color">
+        <button id="typeCancel" type="button" aria-label="Cancel type edit" title="Cancel · Esc"></button>
+        <button id="typeDone" type="button" class="solid" aria-label="Apply type edit" title="Apply · ⌘ or Ctrl + Enter">Done</button>
+      </div>
+    </div>
+    <div id="ribbon"></div>
+    <div id="pickbar" class="float" role="group" aria-label="Adjust selection" hidden></div>
+    <div id="viewport"></div>
+    <div id="tools" class="float"></div>
+    <div id="directHint" role="status" hidden></div>
+    <div id="toast" role="status"></div>
+  </section>
+  <div class="sizer" id="rightResize" role="separator" aria-label="Resize inspector" aria-orientation="vertical" tabindex="0" hidden></div>
+  <nav id="rightRail" class="rail" aria-label="Inspector shortcuts" hidden></nav>
+  <aside id="inspector" aria-label="Inspector"></aside>
+</main>
+<dialog id="sheet"></dialog>
+<input id="imageImport" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input id="fileImport" type="file" accept=".json,.kodo" hidden>
+<script src="nativechannel.js"></script>
+<script src="assets.js"></script>
+<script src="engine.js"></script>
+<script src="type.js"></script>
+<script src="buttonfit.js"></script>
+<script src="paint.js"></script>
+<script src="letterspace.js"></script>
+<script src="fixture.js"></script>
+<script src="frame.js"></script>
+<script src="tab.js"></script>
+<script src="capture.js"></script>
+<script src="regions.js"></script>
+<script src="surfaces.js"></script>
+<script src="refine.js"></script>
+<script src="inklift.js"></script>
+<script src="cutout.js"></script>
+<script src="wordgap.js"></script>
+<script src="foreground.js"></script>
+<script src="rowparts.js"></script>
+<script src="assembly.js"></script>
+<script src="small.js"></script>
+<script src="symbols.js"></script>
+<script src="faces.js"></script>
+<script src="room.js"></script>
+<script src="backdrop.js"></script>
+<script src="capsule.js"></script>
+<script src="veil.js"></script>
+<script src="texture.js"></script>
+<script src="scene.js"></script>
+<script src="photo.js"></script>
+<script src="picker.js"></script>
+<script src="studio.js"></script>
+<script src="docks.js"></script>
+<script src="layers.js"></script>
+<script src="changes.js"></script>
+<script src="bundle.js"></script>
+<script src="fidelity.js"></script>
+<script src="trials.js"></script>
+<script src="review.js"></script>
+<script src="lettering.js"></script>
+<script src="fontbook.js"></script>
+<script src="typewidth.js"></script>
+<script src="typeclearance.js"></script>
+<script src="typelayout.js"></script>
+<script src="typeeditor.js"></script>
+<script src="selection.js"></script>
+<script src="lens.js"></script>
+<script src="appearance.js"></script>
+<script src="designcheck.js"></script>
+<script src="evidence.js"></script>
+<script src="ante.js"></script>
+<script src="sceneview.js"></script>
+<script src="inplace.js"></script>
+<script src="input.js"></script>
+</body>
+</html>

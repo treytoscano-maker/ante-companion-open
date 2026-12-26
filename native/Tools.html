@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ante Companion · In Place</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow:hidden;background:transparent;user-select:none;-webkit-user-select:none}
+nav{height:50px;width:100%;padding:5px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:15px;border:1px solid #191a201f;gap:1px}
+button{font:550 13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.2px;height:38px;border-radius:10px;border:0;color:#212328;background:transparent;display:flex;align-items:center;justify-content:center;gap:5px;min-width:33px;padding:0 6px;transition:background .12s,transform .12s;cursor:pointer}
+button:hover:not([aria-pressed=true]){background:#eff0f3}button:active{transform:scale(.96)}button[aria-pressed=true]{background:#23242a;color:white}
+button[aria-pressed=true]:disabled{background:#626574;color:white}button:disabled{color:#aaacb2;cursor:default;background:none;transform:none}
+button:focus-visible{outline:2px solid #4d64ca;outline-offset:-2px}
+button[data-id=done]{background:#e9edff;color:#293778;font-weight:630;padding:0 9px}
+button[data-id=done]:hover{background:#d6dfff}button[data-id=done]:disabled{background:#f5f5f6;color:#96979e}
+svg{width:18px;height:18px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[data-id=select] svg{fill:currentColor}
+i{width:1px;height:20px;background:#e2e3e7;flex:none;margin:0 3px}
+[data-id=ante]{color:#b72c24}
+@media(max-width:760px){button{padding:0 4px;min-width:29px}i{margin:0 1px}}
+@media(max-width:690px){button{font-size:12px;min-width:27px;gap:3px;padding:0 4px}button[data-id=done]{padding:0 6px}}
+@media(max-width:635px){[data-id=inside] span{display:none}}
+@media(max-width:599px){[data-id=region] span{display:none}}
+@media(max-width:565px){[data-id=ink],i{display:none}button{min-width:25px;padding:0 3px}}
+@media(max-width:525px){[data-id=select] span{display:none}}
+@media(max-width:485px){[data-id=compare],[data-id=inside]{display:none}}
+@media(max-width:440px){[data-id=group] span{display:none}}
+@media(max-width:401px){button{min-width:23px;padding:0 2px}button[data-id=done]{padding:0 5px}}
+@media(max-width:360px){[data-id=expand]{display:none}nav{padding:3px;gap:0}button{padding:0 1px}svg{width:16px;height:16px}button[data-id=done]{padding:0 4px}}
+@media(max-width:335px){[data-id=redo]{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<nav aria-label="Ante Companion editing tools"></nav>
+<script>
+const icons={
+group:'M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6M7 8h5v5H7ZM12 11h5v5h-5Z',
+select:'M5 3l15 10-7 1-4 7Z M14 15l4 5',inside:'M3 6V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8Z',
+region:'M3 9V4h5m3 0h3m3 0h4v5M3 12v2m0 3v3h5m3 0h3m3 0h4v-3m0-3v-2',text:'M4 7V4h16v3M12 4v16M8 20h8',color:'M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4.5A4.5 4.5 0 0 0 12 3Z M7.5 11.5h.01 M9.5 7.5h.01 M14.5 7.5h.01',ink:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+comment:'M4 4h16v13H10l-6 4zM8 9h8m-8 4h5',
+undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
+zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6M10 7v6',compare:'M3 5h18v14H3z M12 2v20 M6 9v6m3-6v6',
+expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+ante:'M10 2L12.4 9.6L20 12L12.4 14.4L10 22L7.6 14.4L.8 12L7.6 9.6Z M20 2V8M17 5H23',
+hide:'m6 6 12 12m0-12L6 18',done:'M4 12h15m-6-6 6 6-6 6'};
+const buttons={};
+for(const [id,label,name] of [
+ ['select','Select and move · Double-click lettering to edit','Select'],['group','Drag around layers to move and resize together','Group'],['inside','Pick a detail inside a button or image','Inside'],['region','Draw a single pixel cutout','Pixels'],['text','Add or edit text'],['color','Change color · Click any button, word, or area to recolor'],['ink','Draw'],['comment','Comment'],
+ ['undo','Undo · ⌘Z'],['redo','Redo · ⇧⌘Z'],['compare','Compare original'],['zoom','Zoom to selection or area · Scroll to zoom'],['expand','Open full controls'],['ante','Ante design check'],['done','Prepare image and instructions for paste','Done'],['hide','Hide and keep session']
+]){
+  const nav=document.querySelector('nav');
+  if(id==='undo'||id==='done')nav.append(document.createElement('i'));
+  const b=buttons[id]=document.createElement('button');
+  b.dataset.id=id;b.title=label;b.setAttribute('aria-label',label);
+  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[id]+'"/></svg>';
+  b.innerHTML=id==='done'?'<span>Done</span>'+icon:icon+(name?'<span>'+name+'</span>':'');
+  b.onclick=()=>window.webkit?.messageHandlers?.kodo?window.webkit.messageHandlers.kodo.postMessage(id):window.demoAction?.(id);
+  nav.append(b);
+}
+function applyState(s){
+  for(const [id,b] of Object.entries(buttons)){
+    const toggle=['select','group','inside','region','text','color','ink','comment','expand','compare'].includes(id);
+    if(toggle)b.setAttribute('aria-pressed',String(id==='expand'?s.expanded:id==='compare'?s.before:id==='color'?!s.before&&!!s.color:!s.before&&!s.color&&(s.tool===id||id==='text'&&s.tool==='direct')));
+    b.disabled=id!=='hide'&&!(id==='color'&&s.appearance)&&(s.busy||s.before&&!['compare','expand'].includes(id)||['undo','redo'].includes(id)&&!s[id]||id==='expand'&&!s.same&&!s.expanded);
+  }
+  const z=buttons.zoom, zoomed=s.zoom>1;
+  z.title=zoomed?'Fit · 0':s.lens?'Cancel zoom · Esc':'Zoom to selection or area · Scroll to zoom';
+  z.setAttribute('aria-label',z.title);
+  z.setAttribute('aria-pressed',String(!!s.lens||zoomed));
+  z.disabled=!!s.busy||!!s.expanded;
+  z.innerHTML=zoomed?(Math.round(s.zoom*10)/10)+'×':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons.zoom+'"/></svg>';
+  buttons.done.disabled=buttons.done.disabled||!s.same;
+  buttons.expand.title=s.expanded?'Return to the selected area':'Open full controls';
+  buttons.expand.setAttribute('aria-label',buttons.expand.title);
+}
+applyState({tool:'select',same:true})
+</script></html>

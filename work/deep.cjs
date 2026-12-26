@@ -1,0 +1,30 @@
+module.exports=async ({p,g,hello,page,state,check})=>{
+ const {tap,drag,pos}=g,key=k=>p.keyboard.press(k);
+ const nodes=()=>p.evaluate(()=>{const o=current().items.find(a=>a.kind==='arrow');return o.points.map(([u,v])=>point(o,u,v))});
+ await key('Shift+a');await drag(120,88,309,139);
+ const start=await nodes();await key('a');await drag(309,139,392,211);let end=await nodes();
+ console.log(start,end);check(Math.abs(end[1].x-392)<2&&Math.abs(end[1].y-211)<2&&Math.abs(start[0].x-end[0].x)<1,'A moves only arrow endpoint');
+ await key('Meta+z');end=await nodes();check(Math.abs(end[1].x-309)<2,'path node undo');
+ await key('v');await key('Escape');await tap(298,92);check((await state(p)).count===0,'transparent area inside path box clicks through');
+ await key('m');await drag(65,324,212,423);await key('m');await drag(80,351,190,401);
+ const who=()=>p.evaluate(()=>current().items.findIndex(i=>selected.includes(i.id)));
+ await key('Escape');await tap(126,375);const before=await who();await p.keyboard.down('Meta');await tap(126,375);await p.keyboard.up('Meta');
+ const after=await who();console.log(before,after);check(before===3&&after===2,'Command click through overlapping layers');
+ await key('Escape');
+ await tap(127,378);await drag(190,401,221,452,{cancel:true});check((await state(p)).items[2][3]===110,'canceled resize leaves dimensions intact');
+ await drag(190,401,233,478);let q=await state(p);console.log('free',q.items[2]);check(Math.abs(q.items[2][3]-153)<=2&&Math.abs(q.items[2][4]-127)<=2,'normal resize is unconstrained');
+ await key('Meta+z');
+ const rotation=await p.evaluate(()=>{let a=projected(current().items[3]);const r=11/cam.z;return {x:a.x+a.w+r,y:a.y+a.h+r}});
+ await p.keyboard.down('Shift');await drag(rotation.x,rotation.y,139,449);await p.keyboard.up('Shift');const angle=await p.evaluate(()=>current().items[3].r);console.log('rotation',angle);check(angle===45,'Shift rotation snaps to 45 degrees');
+ await key('Meta+z');await key('Escape');await tap(201,518);
+ check(await p.evaluate(()=>Picker.pending?.unit==='card'&&Picker.pending.kind==='group'),'padding selects card contents first');
+ await p.click('#pickbar [data-do=pick-background]');
+ check(await p.evaluate(()=>Picker.pending?.surface?.shape==='card'),'explicit Background isolates card fill');
+ await drag(199,518,245,492);let c=await p.evaluate(()=>current().items.find(a=>a.lift?.surface)?.lift?.surface.shape);
+ check(c==='card','drag selected background separately');
+ await key('Meta+z');await key('Escape');
+ await drag(168,397,347,498);check((await state(p)).pick!=='manual','drag from panel padding avoids photo cutout');
+ await key('Escape');
+ await tap(822,559);await key('a');await tap(810,556);await key('ArrowRight');console.log('label',await state(p));check(await p.evaluate(()=>current().items.some(i=>i.lift?.kind==='text'&&i.w<150)),'button child nudges independently');
+ await p.screenshot({path:'evidence/inside.png'});
+}

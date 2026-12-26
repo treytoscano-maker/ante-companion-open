@@ -1,0 +1,40 @@
+<style>
+#drafts{max-width:670px;width:92vw;margin:clamp(18px,12vh,140px) auto 120px}
+#drafts h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0 26px}
+#drafts small{letter-spacing:1.4px;font-weight:600;opacity:.6}
+#tabs{display:flex;gap:4px;margin:12px 0}#tabs button{font-weight:550;font-size:14px}
+#tabs [aria-pressed=true]{background:#e5eaff;color:#242c68}
+#drafts article{border:1px solid #86879360;border-radius:22px;padding:14px;background:#88888809}
+#drafts textarea{padding:8px;display:block;resize:vertical;color:inherit;width:100%;font:inherit;min-height:160px;background:transparent;border:0;border-radius:10px}
+#drafts textarea:focus-visible{outline:2px solid #91a3f2}
+#drafts img{height:102px;border-radius:10px;width:auto;max-width:100%;object-fit:contain;margin:6px}
+#drafts footer{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:8px 0 0;padding:0 7px;font-size:13px}
+#paste{font-weight:600;background:#262731;color:#fff;padding:9px 18px;border-radius:14px}
+#bubble{position:fixed;right:max(3vw,12px);bottom:20px;max-width:94vw;display:flex;align-items:center;gap:12px;border-radius:22px;padding:10px 12px;background:#fff;color:#21222b;box-shadow:0 12px 48px #0002,0 0 0 1px #24243118;font-size:14px}
+#bubble img{width:52px;height:46px;object-fit:cover;border-radius:12px}#bubble span{display:block;color:#696b79;font-size:12px}
+#bubble{flex-wrap:wrap;width:320px}#bubble #parts{display:flex;width:100%;gap:6px}#parts button{flex:1;padding:6px;font-size:12px}
+#bubble button{padding:8px;border:1px solid #16234621;border-radius:14px}
+body.ready :is(main,#tools,#hint,#new){display:none!important}
+#tools{box-shadow:0 5px 25px #0001,0 1px 6px #0002}
+#review{font-size:13px;font-weight:550;border:1px solid #88888840;border-radius:20px}body.ready #review{visibility:hidden}
+@media(max-width:520px){#bubble{gap:7px;font-size:12px}#drafts{margin-top:10px}#drafts footer{gap:5px}#drafts img{height:68px}}
+</style>
+<section id="drafts" hidden>
+  <small>LOCAL DEMO &nbsp; / &nbsp; TWO SAMPLE CHATS</small>
+  <h1>Choose where to paste.</h1>
+  <nav id="tabs"><button aria-pressed="true">Field guide</button><button aria-pressed="false">Postcards</button></nav>
+  <label>Simulate a chat that accepts
+    <select id="accept"><option value="both">Image and text</option><option value="text">Text first</option><option value="image">Image first</option></select>
+  </label>
+  <article>
+    <img id="attachment" alt="Edited image in this draft" hidden>
+    <textarea id="message" aria-label="Sample draft"></textarea>
+    <footer><span role="status" id="receipt">Nothing leaves this demo.</span><button id="paste">Paste ⌘V</button></footer>
+  </article>
+  <p>Try switching chats. Only the draft you paste into gets the image and instructions. This demo simulates paste and leaves your clipboard alone.</p>
+</section>
+<aside id="bubble" hidden>
+ <img id="thumb" alt=""><div><b>Image + instructions</b><span id="status">Ready to paste · ⌘V</span></div>
+ <button id="back">Edit</button><button id="clear" aria-label="Dismiss">✕</button>
+ <div id="parts"><button data-part="image">Copy image</button><button data-part="text">Copy text</button><button data-part="both">Copy both</button></div>
+</aside>
